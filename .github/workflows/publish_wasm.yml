@@ -19,7 +19,7 @@ jobs:
           cache: 'gradle'
 
       - name: Build Wasm Distribution
-        run: ./gradlew :composeApp:wasmJsBrowserDistribution -Pbuildkonfig.flavor=release
+        run: ./gradlew :webApp:wasmJsBrowserDistribution -Pbuildkonfig.flavor=release
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
@@ -34,7 +34,7 @@ jobs:
       - name: Copy files to target repo
         run: |
           rm -rf target-repo/*
-          cp -r composeApp/build/dist/wasmJs/productionExecutable/* target-repo/
+          cp -r webApp/build/dist/wasmJs/productionExecutable/* target-repo/
 
       - name: Push files
         env:

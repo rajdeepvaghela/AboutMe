@@ -37,10 +37,13 @@ This project serves as a demonstration ground for several specialized KMP UI com
 
 ## 🏗 Project Architecture
 
-The project follows a clean architecture approach with a heavy emphasis on the **Shared Common** module:
+The project follows the recommended Kotlin Multiplatform module structure with separate entry-point modules depending on the `:shared` module:
 
-- `commonMain`: Contains 90% of the application logic, including ViewModels, Repositories, and others.
-- `androidMain`, `iosMain`, `jvmMain`, `jsMain`, `wasmJsMain`: Platform-specific implementations for low-level APIs (e.g., KStore file systems, Ktor engines).
+- `shared/`: Shared UI and business logic (`commonMain` and platform `actual` implementations in `androidMain`, `iosMain`, `jvmMain`, `jsMain`, `wasmJsMain`, `webMain`).
+- `androidApp/`: Android entry point (`MainActivity`, manifest, launcher resources).
+- `desktopApp/`: Desktop (JVM) entry point (`main.kt`, Compose Desktop packaging).
+- `webApp/`: Web (WasmJS / JS) entry point (`main.kt`, HTML/CSS/favicon resources).
+- `iosApp/`: Xcode project for the iOS target.
 
 ## ⚙️ Getting Started
 
@@ -58,7 +61,7 @@ SUPABASE_KEY=your_supabase_anon_key
 ```
 
 ### Running the App
-- **Android**: Run the `composeApp` configuration via Android Studio.
+- **Android**: Run the `androidApp` configuration via Android Studio (or `./gradlew :androidApp:assembleDebug`).
 - **iOS**: Open `iosApp/iosApp.xcodeproj` in Xcode or run from Android Studio.
-- **Desktop**: Execute the JVM target via Gradle.
-- **Web/Wasm**: Run the `wasmJsBrowserRun` or `jsBrowserRun` Gradle tasks.
+- **Desktop**: Run `:desktopApp:run` via Gradle.
+- **Web/Wasm**: Run `:webApp:wasmJsBrowserRun` or `:webApp:jsBrowserRun` via Gradle.

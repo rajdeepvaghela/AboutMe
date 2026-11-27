@@ -31,13 +31,13 @@ jobs:
 
           case "${{ github.event.inputs.name }}" in
             Linux)
-              ./gradlew :composeApp:packageDeb
+              ./gradlew :desktopApp:packageDeb
               ;;
             MacOS)
-              ./gradlew :composeApp:packageDmg
+              ./gradlew :desktopApp:packageDmg
               ;;
             Windows)
-              ./gradlew :composeApp:packageExe
+              ./gradlew :desktopApp:packageExe
               ;;
           esac
         env:
@@ -48,4 +48,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ${{ github.event.inputs.name }}-build
-          path: composeApp/build/compose/binaries/main/
+          path: desktopApp/build/compose/binaries/main/
