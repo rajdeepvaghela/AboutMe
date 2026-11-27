@@ -158,8 +158,6 @@ private val projectList = listOf(
         descriptionRes = Res.string.proj_birthday_cal_desc,
         tagsRes = listOf(
             Res.string.tag_personal_project,
-            Res.string.tag_on_play_store,
-            Res.string.tag_1_9_L_downloads,
             Res.string.tag_wearos,
             Res.string.tag_kotlin,
             Res.string.tag_compose,
@@ -168,7 +166,7 @@ private val projectList = listOf(
         visual = { it, _ ->
             BirthdayCalendarVisual(it)
         },
-        link = "https://play.google.com/store/apps/details?id=com.rdapps.fbbirthdayfetcher"
+        link = "https://rajdeepvaghela.github.io/BirthdayCalendar"
     ),
     Project(
         titleRes = Res.string.proj_about_me_title,
@@ -313,7 +311,7 @@ private val projectList = listOf(
         visual = { it, _ ->
             BatteryToolsVisual(it)
         },
-        link = "https://github.com/rajdeepvaghela/BatteryTools"
+        link = "https://rajdeepvaghela.github.io/BatteryTools"
     ),
     Project(
         titleRes = Res.string.proj_motion_text_title,
