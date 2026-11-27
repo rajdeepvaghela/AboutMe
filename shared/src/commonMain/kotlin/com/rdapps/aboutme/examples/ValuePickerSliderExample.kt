@@ -8,8 +8,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -21,8 +23,10 @@ import com.rdapps.aboutme.components.DemoPlayStopOverlay
 import com.rdapps.aboutme.theme.PortfolioTheme
 import com.rdapps.aboutme.viewmodel.AppViewModel
 import com.rdapps.valuepickerslider.BarBreak
+import com.rdapps.valuepickerslider.SliderState
+import com.rdapps.valuepickerslider.SliderStateImpl
 import com.rdapps.valuepickerslider.ValuePickerSlider
-import com.rdapps.valuepickerslider.rememberSliderState
+import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.stringResource
 import aboutme.shared.generated.resources.Res
 import aboutme.shared.generated.resources.ex_slider_radio_city
@@ -30,10 +34,51 @@ import aboutme.shared.generated.resources.ex_slider_big_fm
 import aboutme.shared.generated.resources.ex_slider_red_fm
 import aboutme.shared.generated.resources.ex_slider_radio_mirchi
 
+private val SliderStateSaver: Saver<SliderStateImpl, *> = Saver(
+    save = { state ->
+        listOf(
+            state.currentValue,
+            state.range.start,
+            state.range.endInclusive,
+            state.barBreaks.flatMap { listOf<Any>(it.occurrenceEvery, it.barHeightRatio) }
+        )
+    },
+    restore = { saved ->
+        val currentValue = saved[0] as Float
+        val start = saved[1] as Int
+        val endInclusive = saved[2] as Int
+        @Suppress("UNCHECKED_CAST")
+        val rawBreaks = saved[3] as List<Any>
+        val barBreaks = rawBreaks.chunked(2).map { (occ, ratio) ->
+            BarBreak((occ as Number).toInt(), (ratio as Number).toFloat())
+        }
+        SliderStateImpl(
+            currentValue = currentValue,
+            range = start..endInclusive,
+            barBreaks = barBreaks
+        )
+    }
+)
+
+@Composable
+private fun rememberSliderState(
+    range: ClosedRange<Int> = 0..120,
+    currentValue: Float = range.start.toFloat(),
+    barBreaks: List<BarBreak> = emptyList()
+): SliderState {
+    val state = rememberSaveable(saver = SliderStateSaver) {
+        SliderStateImpl(currentValue, range, barBreaks.sortedByDescending { it.occurrenceEvery })
+    }
+    LaunchedEffect(Unit) {
+        state.snapTo(state.currentValue.roundToInt().toFloat())
+    }
+    return state
+}
+
 @Preview
 @Composable
 fun ValuePickerSliderExample(
-    onEvent: (PortfolioScreenEvent) -> Unit,
+    onEvent: (PortfolioScreenEvent) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
 

@@ -11,3 +11,12 @@ plugins {
     alias(libs.plugins.kotlinJvm) apply false
     alias(libs.plugins.buildkonfig) apply false
 }
+
+allprojects {
+    configurations.all {
+        resolutionStrategy {
+            force("org.jetbrains.skiko:skiko:0.156.1")
+            force("org.jetbrains.skiko:skiko-wasm-js:0.156.1")
+        }
+    }
+}

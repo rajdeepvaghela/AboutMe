@@ -21,6 +21,7 @@ kotlin {
 android {
     namespace = "com.rdapps.aboutme"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
+    compileSdkMinor = 1
 
     defaultConfig {
         applicationId = "com.rdapps.aboutme"
