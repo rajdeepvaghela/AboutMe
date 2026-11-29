@@ -1,5 +1,15 @@
 package com.rdapps.aboutme
 
+import aboutme.shared.generated.resources.Res
+import aboutme.shared.generated.resources.cursor_hide
+import aboutme.shared.generated.resources.cursor_show
+import aboutme.shared.generated.resources.footer_made_with_cmp
+import aboutme.shared.generated.resources.nav_career
+import aboutme.shared.generated.resources.nav_hi
+import aboutme.shared.generated.resources.nav_personal_work
+import aboutme.shared.generated.resources.theme_dark
+import aboutme.shared.generated.resources.theme_light
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -19,6 +29,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -32,9 +43,6 @@ import androidx.compose.material.icons.rounded.RadioButtonChecked
 import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material.icons.rounded.WavingHand
 import androidx.compose.material3.Icon
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -53,8 +61,8 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
@@ -63,17 +71,8 @@ import androidx.compose.ui.unit.sp
 import com.rdapps.aboutme.theme.PortfolioTheme
 import com.rdapps.aboutme.utils.LocalIsWideScreen
 import com.rdapps.aboutme.viewmodel.AppViewModel
-import org.jetbrains.compose.resources.stringResource
-import aboutme.shared.generated.resources.Res
-import aboutme.shared.generated.resources.cursor_hide
-import aboutme.shared.generated.resources.cursor_show
-import aboutme.shared.generated.resources.footer_made_with_cmp
-import aboutme.shared.generated.resources.nav_career
-import aboutme.shared.generated.resources.nav_hi
-import aboutme.shared.generated.resources.nav_personal_work
-import aboutme.shared.generated.resources.theme_dark
-import aboutme.shared.generated.resources.theme_light
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -108,6 +107,7 @@ fun PortfolioScreen(
         label = "bgAngle"
     )
 
+    val isWideScreen = LocalIsWideScreen.current
     val pagerState = rememberPagerState(initialPage = 0, pageCount = { Tabs.entries.size })
 
     // Lazy cursor-following dot
@@ -289,7 +289,7 @@ fun PortfolioScreen(
             fontWeight = FontWeight.SemiBold,
             modifier = Modifier
                 .align(
-                    if (LocalIsWideScreen.current)
+                    if (isWideScreen)
                         Alignment.BottomEnd
                     else
                         Alignment.BottomCenter
@@ -316,65 +316,85 @@ fun PortfolioScreen(
             )
         }
 
-        SingleChoiceSegmentedButtonRow(
+        NavigationTabs(
+            selectedTabIndex = pagerState.targetPage,
+            onSelectTab = { index ->
+                scope.launch {
+                    pagerState.animateScrollToPage(index)
+                }
+            },
             modifier = Modifier
                 .padding(24.dp)
-                .align(Alignment.BottomCenter)
-                .defaultMinSize(minWidth = 600.dp)
+                .align(if (isWideScreen) Alignment.TopCenter else Alignment.BottomCenter)
                 .systemBarsPadding()
-        ) {
-            Tabs.entries.forEachIndexed { index, tab ->
-                val selected = pagerState.targetPage == index
-                SegmentedButton(
-                    selected = selected,
-                    onClick = {
-                        scope.launch {
-                            pagerState.animateScrollToPage(index)
-                        }
-                    },
-                    colors = SegmentedButtonDefaults.colors(
-                        activeContainerColor = PortfolioTheme.colors.accent,
-                        activeContentColor = PortfolioTheme.colors.background,
-                        activeBorderColor = PortfolioTheme.colors.accentStroke,
-                        inactiveContentColor = PortfolioTheme.colors.secondaryText,
-                        inactiveContainerColor = PortfolioTheme.colors.secondaryBackground
-                    ),
-                    shape = SegmentedButtonDefaults.itemShape(
-                        index = index,
-                        count = Tabs.entries.size
-                    ),
-                    icon = {
-                        SegmentedButtonDefaults.Icon(
-                            active = selected,
-                            activeContent = {
-                                Icon(
-                                    imageVector = when (tab) {
-                                        Tabs.Intro -> Icons.Rounded.WavingHand
-                                        Tabs.Projects -> Icons.Rounded.Code
-                                        Tabs.AboutMe -> Icons.Rounded.Person
-                                    },
-                                    contentDescription = null
-                                )
-                            }
-                        )
-                    },
-                    label = {
-                        Text(
-                            text = when (tab) {
-                                Tabs.Intro -> stringResource(Res.string.nav_hi)
-                                Tabs.Projects -> stringResource(Res.string.nav_personal_work)
-                                Tabs.AboutMe -> stringResource(Res.string.nav_career)
-                            },
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
+        )
+    }
+}
+
+// --- Layout chrome ---
+
+private fun Tabs.icon() = when (this) {
+    Tabs.Intro -> Icons.Rounded.WavingHand
+    Tabs.Projects -> Icons.Rounded.Code
+    Tabs.AboutMe -> Icons.Rounded.Person
+}
+
+private fun Tabs.labelRes() = when (this) {
+    Tabs.Intro -> Res.string.nav_hi
+    Tabs.Projects -> Res.string.nav_personal_work
+    Tabs.AboutMe -> Res.string.nav_career
+}
+
+@Composable
+private fun NavigationTabs(
+    selectedTabIndex: Int,
+    onSelectTab: (Int) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier
+            .clip(CircleShape)
+            .background(PortfolioTheme.colors.secondaryBackground)
+            .padding(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Tabs.entries.forEachIndexed { index, tab ->
+            val selected = selectedTabIndex == index
+            val containerColor by animateColorAsState(
+                targetValue = if (selected) PortfolioTheme.colors.accent else Color.Transparent,
+                label = "topTabContainer"
+            )
+            val contentColor by animateColorAsState(
+                targetValue = if (selected) PortfolioTheme.colors.background else PortfolioTheme.colors.secondaryText,
+                label = "topTabContent"
+            )
+
+            Row(
+                modifier = Modifier
+                    .clip(CircleShape)
+                    .background(containerColor)
+                    .clickable { onSelectTab(index) }
+                    .padding(horizontal = 20.dp, vertical = 10.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    imageVector = tab.icon(),
+                    contentDescription = null,
+                    tint = contentColor,
+                    modifier = Modifier.size(18.dp)
+                )
+                Text(
+                    text = stringResource(tab.labelRes()),
+                    color = contentColor,
+                    fontSize = 14.sp,
+                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
                 )
             }
         }
     }
 }
-
-// --- Layout chrome ---
 
 @Composable
 private fun CursorDotToggle(
@@ -393,7 +413,9 @@ private fun CursorDotToggle(
         Icon(
             imageVector = if (enabled) Icons.Rounded.RadioButtonChecked
             else Icons.Rounded.RadioButtonUnchecked,
-            contentDescription = if (enabled) stringResource(Res.string.cursor_hide) else stringResource(Res.string.cursor_show),
+            contentDescription = if (enabled) stringResource(Res.string.cursor_hide) else stringResource(
+                Res.string.cursor_show
+            ),
             tint = PortfolioTheme.colors.primaryText
         )
     }
@@ -425,7 +447,9 @@ private fun ThemeToggle(
     ) {
         Icon(
             imageVector = if (isDark) Icons.Rounded.LightMode else Icons.Rounded.DarkMode,
-            contentDescription = if (isDark) stringResource(Res.string.theme_light) else stringResource(Res.string.theme_dark),
+            contentDescription = if (isDark) stringResource(Res.string.theme_light) else stringResource(
+                Res.string.theme_dark
+            ),
             tint = PortfolioTheme.colors.primaryText,
             modifier = Modifier
                 .rotate(rotation.value)
