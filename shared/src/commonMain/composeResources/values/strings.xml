@@ -7,11 +7,12 @@
     <string name="title_senior_android_engineer">Senior Android Engineer</string>
     <string name="label_linkedin">LinkedIn</string>
     <string name="label_email">E-mail</string>
-    <string name="label_play_store">Play Store</string>
+    <string name="label_klibs">klibs.io</string>
     <string name="label_github">GitHub</string>
     <string name="nav_hi">Hi</string>
-    <string name="nav_projects">Projects</string>
+    <string name="nav_personal_work">Personal Work</string>
     <string name="nav_about_me">About Me</string>
+    <string name="nav_career">Career</string>
     <string name="footer_made_with_cmp">Made using Compose Multiplatform</string>
     <string name="cursor_hide">Hide cursor dot</string>
     <string name="cursor_show">Show cursor dot</string>
@@ -83,8 +84,6 @@
     <string name="tag_material">Material Design</string>
     <string name="tag_motion">MotionLayout</string>
     <string name="tag_on_play_store">On PlayStore</string>
-    <string name="tag_personal_project">Personal Project</string>
-    <string name="tag_1_9_L_downloads">1.9L+ Downloads</string>
 
     <!-- Project: Battery Tools -->
     <string name="proj_battery_tools_title">Battery Tools</string>

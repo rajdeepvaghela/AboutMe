@@ -192,7 +192,7 @@ class AppViewModel(
         data object ClickLinkedIn : Events("ClickLinkedIn")
         data object ClickGithub : Events("ClickGithub")
         data object ClickEmail : Events("ClickEmail")
-        data object ClickPlayStore : Events("ClickPlayStore")
+        data object ClickKlibs : Events("ClickKlibs")
         data class ClickStopPreview(val project: String) : Events("ClickStopPreview")
         data class ClickLivePreview(val project: String) : Events("ClickLivePreview")
         data class OpenLink(val project: String) : Events("OpenLink")

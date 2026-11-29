@@ -31,7 +31,6 @@ import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.RadioButtonChecked
 import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material.icons.rounded.WavingHand
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -69,9 +68,9 @@ import aboutme.shared.generated.resources.Res
 import aboutme.shared.generated.resources.cursor_hide
 import aboutme.shared.generated.resources.cursor_show
 import aboutme.shared.generated.resources.footer_made_with_cmp
-import aboutme.shared.generated.resources.nav_about_me
+import aboutme.shared.generated.resources.nav_career
 import aboutme.shared.generated.resources.nav_hi
-import aboutme.shared.generated.resources.nav_projects
+import aboutme.shared.generated.resources.nav_personal_work
 import aboutme.shared.generated.resources.theme_dark
 import aboutme.shared.generated.resources.theme_light
 import kotlinx.coroutines.launch
@@ -363,8 +362,8 @@ fun PortfolioScreen(
                         Text(
                             text = when (tab) {
                                 Tabs.Intro -> stringResource(Res.string.nav_hi)
-                                Tabs.Projects -> stringResource(Res.string.nav_projects)
-                                Tabs.AboutMe -> stringResource(Res.string.nav_about_me)
+                                Tabs.Projects -> stringResource(Res.string.nav_personal_work)
+                                Tabs.AboutMe -> stringResource(Res.string.nav_career)
                             },
                             fontWeight = FontWeight.Bold
                         )

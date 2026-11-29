@@ -22,8 +22,6 @@ import aboutme.shared.generated.resources.proj_motion_text_desc
 import aboutme.shared.generated.resources.proj_motion_text_title
 import aboutme.shared.generated.resources.proj_shared_pref_desc
 import aboutme.shared.generated.resources.proj_shared_pref_title
-import aboutme.shared.generated.resources.proj_social_hub_desc
-import aboutme.shared.generated.resources.proj_social_hub_title
 import aboutme.shared.generated.resources.proj_tic_tac_toe_desc
 import aboutme.shared.generated.resources.proj_tic_tac_toe_title
 import aboutme.shared.generated.resources.proj_typewriter_desc
@@ -43,7 +41,6 @@ import aboutme.shared.generated.resources.tag_cmp
 import aboutme.shared.generated.resources.tag_compose
 import aboutme.shared.generated.resources.tag_datastore
 import aboutme.shared.generated.resources.tag_desktop
-import aboutme.shared.generated.resources.tag_1_9_L_downloads
 import aboutme.shared.generated.resources.tag_enc
 import aboutme.shared.generated.resources.tag_enum
 import aboutme.shared.generated.resources.tag_flex
@@ -57,7 +54,6 @@ import aboutme.shared.generated.resources.tag_motion
 import aboutme.shared.generated.resources.tag_on_play_store
 import aboutme.shared.generated.resources.tag_open_source
 import aboutme.shared.generated.resources.tag_os_library
-import aboutme.shared.generated.resources.tag_personal_project
 import aboutme.shared.generated.resources.tag_sharedpref
 import aboutme.shared.generated.resources.tag_wearos
 import aboutme.shared.generated.resources.tag_web
@@ -153,21 +149,6 @@ data class Project(
 )
 
 private val projectList = listOf(
-    Project(
-        titleRes = Res.string.proj_birthday_cal_title,
-        descriptionRes = Res.string.proj_birthday_cal_desc,
-        tagsRes = listOf(
-            Res.string.tag_personal_project,
-            Res.string.tag_wearos,
-            Res.string.tag_kotlin,
-            Res.string.tag_compose,
-            Res.string.tag_motion
-        ),
-        visual = { it, _ ->
-            BirthdayCalendarVisual(it)
-        },
-        link = "https://rajdeepvaghela.github.io/BirthdayCalendar"
-    ),
     Project(
         titleRes = Res.string.proj_about_me_title,
         descriptionRes = Res.string.proj_about_me_desc,
@@ -299,14 +280,30 @@ private val projectList = listOf(
         link = "https://github.com/rajdeepvaghela/WeddingInvitation"
     ),
     Project(
+        titleRes = Res.string.proj_birthday_cal_title,
+        descriptionRes = Res.string.proj_birthday_cal_desc,
+        tagsRes = listOf(
+            Res.string.tag_android,
+            Res.string.tag_wearos,
+            Res.string.tag_kotlin,
+            Res.string.tag_xml,
+            Res.string.tag_motion
+        ),
+        visual = { it, _ ->
+            BirthdayCalendarVisual(it)
+        },
+        link = "https://rajdeepvaghela.github.io/BirthdayCalendar"
+    ),
+    Project(
         titleRes = Res.string.proj_battery_tools_title,
         descriptionRes = Res.string.proj_battery_tools_desc,
         tagsRes = listOf(
             Res.string.tag_open_source,
+            Res.string.tag_android,
+            Res.string.tag_wearos,
             Res.string.tag_kotlin,
             Res.string.tag_compose,
-            Res.string.tag_glance,
-            Res.string.tag_wearos
+            Res.string.tag_glance
         ),
         visual = { it, _ ->
             BatteryToolsVisual(it)
@@ -371,16 +368,6 @@ private val projectList = listOf(
         descriptionRes = Res.string.proj_uncheckable_radio_desc,
         tagsRes = listOf(Res.string.tag_os_library, Res.string.tag_android, Res.string.tag_xml),
         link = "https://github.com/rajdeepvaghela/UncheckableRadioButton"
-    ),
-    Project(
-        titleRes = Res.string.proj_social_hub_title,
-        descriptionRes = Res.string.proj_social_hub_desc,
-        tagsRes = listOf(
-            Res.string.tag_on_play_store,
-            Res.string.tag_android,
-            Res.string.tag_kotlin
-        ),
-        link = "https://play.google.com/store/apps/details?id=com.rdapps.socialhub"
     ),
     Project(
         titleRes = Res.string.proj_tic_tac_toe_title,

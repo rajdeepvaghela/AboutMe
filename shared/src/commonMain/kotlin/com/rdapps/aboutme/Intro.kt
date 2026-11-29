@@ -5,11 +5,11 @@ import aboutme.shared.generated.resources.hi_i_am
 import aboutme.shared.generated.resources.ic_email
 import aboutme.shared.generated.resources.ic_github
 import aboutme.shared.generated.resources.ic_linkedin
-import aboutme.shared.generated.resources.ic_playstore
+import aboutme.shared.generated.resources.ic_klibs
 import aboutme.shared.generated.resources.label_email
 import aboutme.shared.generated.resources.label_github
 import aboutme.shared.generated.resources.label_linkedin
-import aboutme.shared.generated.resources.label_play_store
+import aboutme.shared.generated.resources.label_klibs
 import aboutme.shared.generated.resources.name_first
 import aboutme.shared.generated.resources.name_last
 import aboutme.shared.generated.resources.title_senior_android_engineer
@@ -175,11 +175,11 @@ fun ContactView(onEvent: (PortfolioScreenEvent) -> Unit) {
         }
     )
     SocialCircleIcon(
-        resource = Res.drawable.ic_playstore,
-        contentDescription = stringResource(Res.string.label_play_store),
+        resource = Res.drawable.ic_klibs,
+        contentDescription = stringResource(Res.string.label_klibs),
         onClick = {
-            onEvent(PortfolioScreenEvent.TrackEvent(AppViewModel.Events.ClickPlayStore))
-            uriHandler.openUri("https://play.google.com/store/apps/dev?id=4737354144616321734")
+            onEvent(PortfolioScreenEvent.TrackEvent(AppViewModel.Events.ClickKlibs))
+            uriHandler.openUri("http://klibs.io/author/rajdeepvaghela")
         }
     )
     SocialCircleIcon(

@@ -4,7 +4,7 @@ import aboutme.shared.generated.resources.Res
 import aboutme.shared.generated.resources.label_email
 import aboutme.shared.generated.resources.label_github
 import aboutme.shared.generated.resources.label_linkedin
-import aboutme.shared.generated.resources.label_play_store
+import aboutme.shared.generated.resources.label_klibs
 import aboutme.shared.generated.resources.label_scroll_top
 import aboutme.shared.generated.resources.section_education
 import aboutme.shared.generated.resources.section_experience
@@ -549,7 +549,7 @@ private fun ContactSection() {
             SocialPill(stringResource(Res.string.label_github)) { uriHandler.openUri("https://github.com/rajdeepvaghela") }
             SocialPill(stringResource(Res.string.label_linkedin)) { uriHandler.openUri("https://linkedin.com/in/rajdeepvaghela") }
             SocialPill(stringResource(Res.string.label_email)) { uriHandler.openUri("mailto:me.rajdeepvaghela@gmail.com") }
-            SocialPill(stringResource(Res.string.label_play_store)) { uriHandler.openUri("https://play.google.com/store/apps/developer?id=Rajdeep+Vaghela") }
+            SocialPill(stringResource(Res.string.label_klibs)) { uriHandler.openUri("http://klibs.io/author/rajdeepvaghela") }
         }
         Spacer(modifier = Modifier.height(12.dp))
         ContactItem(text = "+91 9033159066", url = null)
