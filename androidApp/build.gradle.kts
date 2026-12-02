@@ -27,8 +27,8 @@ android {
         applicationId = "com.rdapps.aboutme"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 2
-        versionName = "1.0.1"
+        versionCode = 3
+        versionName = "1.0.4"
     }
 
     signingConfigs {

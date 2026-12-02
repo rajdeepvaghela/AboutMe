@@ -19,7 +19,7 @@ compose.desktop {
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Exe, TargetFormat.Deb)
             packageName = "AboutMe"
-            packageVersion = "1.0.0"
+            packageVersion = "1.0.4"
         }
     }
 }
